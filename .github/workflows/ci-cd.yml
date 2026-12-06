@@ -31,4 +31,9 @@ jobs:
       - name: Test Docker container
         run: |
           docker run -d --name autodeploy -p 3000:3000 autodeploy:latest
-          curl --retry 10 --retry-connrefused --retry-delay 2 --fail http://localhost:3000/health
+          sleep 5
+          curl --retry 10 --retry-all-errors --retry-delay 2 --max-time 10 --fail http://localhost:3000/health
+
+      - name: Show container logs
+        if: failure()
+        run: docker logs autodeploy
