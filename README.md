@@ -153,3 +153,5 @@ The GitHub Actions workflow automatically:
 Developed by Bhagydev
 
 GitHub: https://github.com/bhagydev
+
+![CI/CD Pipeline](https://github.com/bhagydev/AutoDeploy/actions/workflows/ci-cd.yml/badge.svg)
